@@ -52,6 +52,23 @@ public class UserService {
                 .mapToInt(Account::getId)
                 .max()
                 .orElse(0);
+    }
 
+    // поиск пользователя по ID
+    public User getUserById(int id) {
+        for (User user : users) {
+            if (user.getId() == id) {
+                return user;
+            }
+        }
+        throw new IllegalArgumentException("Ошибка: User с id " + id + " не найден.");
+    }
+
+    // поиск аккаунта по ID
+    public Account getAccountById(int id) {
+        return users.stream().flatMap(user -> user.getAccountList().stream())
+                .filter(account -> account.getId() == id)
+                .findFirst()
+                .orElseThrow(() -> new RuntimeException("Ошибка: аккаунт с id " + id + " не найден."));
     }
 }

@@ -41,11 +41,21 @@ public class OperationsConsoleListener {
                     case "SHOW_ALL_USERS":
                         userService.getAllUsers();
                         break;
+                    case "ACCOUNT_CREATE":
+                        accountService.createAccount();
+                        break;
+                    case "ACCOUNT_DEPOSIT":
+                        accountService.deposit();
+                        break;
+                    case "ACCOUNT_WITHDRAW":
+                        accountService.withdraw();
                     default:
                         System.out.println("Неправильный тип операции. Введите правильный тип.");
                         break;
                 }
             } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            } catch (RuntimeException e) {
                 System.out.println(e.getMessage());
             }
         }
