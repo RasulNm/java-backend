@@ -49,6 +49,12 @@ public class OperationsConsoleListener {
                         break;
                     case "ACCOUNT_WITHDRAW":
                         accountService.withdraw();
+                    case "ACCOUNT_TRANSFER":
+                        accountService.transfer();
+                        break;
+                    case "ACCOUNT_CLOSE":
+                        accountService.closeAccount();
+                        break;
                     default:
                         System.out.println("Неправильный тип операции. Введите правильный тип.");
                         break;
