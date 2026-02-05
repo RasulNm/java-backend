@@ -49,6 +49,7 @@ public class OperationsConsoleListener {
                         break;
                     case "ACCOUNT_WITHDRAW":
                         accountService.withdraw();
+                        break;
                     case "ACCOUNT_TRANSFER":
                         accountService.transfer();
                         break;

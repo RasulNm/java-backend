@@ -44,7 +44,7 @@ public class AccountService {
         Account account = userService.getAccountById(id);
         System.out.print("Enter amount to deposit:\n>");
         double amount = scanner.nextDouble();
-        if (amount < 1.0) {
+        if (amount <= 0.0) {
             throw new IllegalArgumentException("Ошибка: сумма должна быть больше нуля. Вы ввели: " + amount);
         }
         account.setMoneyAmount(account.getMoneyAmount() + amount);
@@ -111,9 +111,14 @@ public class AccountService {
         Account account = userService.getAccountById(id);
         // находится пользователь, связанный с данным аккаунтом
         User user = userService.getUserById(account.getUserId());
-        if (user.getAccountList().size() <= 1 || id == user.getAccountList().get(0).getId()) {
-            System.out.println("Невозможно закрыть счет: он является первым или единственным у пользователя.");
+        if (user.getAccountList().size() <= 1) {
+            System.out.println("Невозможно закрыть счет: он является единственным у пользователя " +
+                    "или введен неверный id аккаунта");
             return;
+        } else if (user.getAccountList().size() >= 2 && id == user.getAccountList().get(0).getId()) {
+            user.getAccountList().get(1).setMoneyAmount(user.getAccountList().get(1).getMoneyAmount() + account.getMoneyAmount());
+            user.getAccountList().remove(account);
+            System.out.println("Account with ID " + account.getId() + " has been closed.");
         } else {
             user.getAccountList().get(0).setMoneyAmount(user.getAccountList().get(0).getMoneyAmount() + account.getMoneyAmount());
             user.getAccountList().remove(account);
